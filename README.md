@@ -1,3 +1,3 @@
-### Sed's system labs
+# Sed's system labs
 
 This is my own exploration repository.
