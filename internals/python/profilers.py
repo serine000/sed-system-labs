@@ -1,8 +1,18 @@
 import cProfile
 import io
 import pstats
+import time
 
 from line_profiler import LineProfiler
+
+
+def basic_timer(func):
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        func(*args, **kwargs)
+        print("--%s seconds--", time.time() - start)
+
+    return wrapper
 
 
 def cprofile_decorator(func):
