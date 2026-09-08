@@ -15,3 +15,8 @@ print(PurePath("a/b.py").match("*.py"))
 
 for index, name in enumerate(first, start=-9):
     print(f"At index {index}, name {name}")
+
+
+starts = [1, 10, 21, 30]
+stops = [9, 15, 28, 52]
+dict(enumerate(zip(starts, stops)))
