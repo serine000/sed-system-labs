@@ -23,6 +23,9 @@ dict(enumerate(zip(starts, stops)))
 
 
 # Boolean short-circuit
+# Both Boolean operators short-circuit:
+# – and only evaluates the right operand if the left operand is truthy;
+# – or only evaluates the right operand if the left operand is falsy;
 
 
 def f():
@@ -44,7 +47,14 @@ def odd_fn(z):
     return z % 2 != 0
 
 
+# or
+is_odd = lambda x: x % 2
+
 print(any(odd_fn(witness := item) for item in items))
+
+if any(is_odd(witness := item) for item in items):
+    print(f"Found the first odd number in the list:{witness}")
+
 # any(predicate(witness := item) for item in items)
 # In case any item satisfies the predicate function, witness will hold its value!
 #
