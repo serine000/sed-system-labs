@@ -14,7 +14,7 @@
 ⬜ BCE loss - _done_<br>
 ⬜ Weight/bias initialization<br>
 ⬜ Activation derivatives (relu_derivative, sigmoid_derivative) - _done_<br>
-⬜ Gradient calculations - _done_<br>
+⬜ Gradient calculations<br>
 ⬜ Backpropagation<br>
 ⬜ Parameter updates / gradient descent<br>
-⬜ Training loop - _done_<br>
+⬜ Updating weights/biases during training<br>
