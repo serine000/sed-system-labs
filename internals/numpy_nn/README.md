@@ -8,17 +8,18 @@
 - ReLU
 
 # Numpy ANN checklist
-⬜ ReLU - _done_<br>
-⬜ Sigmoid - _done_<br>
-⬜ Forward pass - _done_<br>
+⬜ ReLU - __done__<br>
+⬜ Sigmoid - __done__<br>
+⬜ Forward pass - __done__ <br>
 ⬜ BCE loss - _done_<br>
-⬜ Weight/bias initialization<br>
+⬜ Weight/bias initialization - __done__ <br>
 ⬜ Activation derivatives (relu_derivative, sigmoid_derivative) - _done_<br>
-⬜ Gradient calculations<br>
-⬜ Backpropagation<br>
-⬜ Parameter updates / gradient descent<br>
-⬜ Updating weights/biases during training<br>
-
+⬜ Loss functions - __done__ <br>
+⬜ Backpropagation- __done__ <br>
+⬜ Training loop - __done__ <br>
+⬜ Updating weights/biases during training - __done__ <br>
+⬜ Gradient calculations — almost correct
+⬜ Batch averaging — still needs handling
 
 ### Gradient calculation walkthrough
 start:
