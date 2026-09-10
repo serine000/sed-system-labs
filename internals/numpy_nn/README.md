@@ -13,13 +13,13 @@
 ⬜ Forward pass - __done__ <br>
 ⬜ BCE loss - _done_<br>
 ⬜ Weight/bias initialization - __done__ <br>
-⬜ Activation derivatives (relu_derivative, sigmoid_derivative) - _done_<br>
+⬜ Activation derivatives (relu_derivative, sigmoid_derivative) - __done__ <br>
 ⬜ Loss functions - __done__ <br>
 ⬜ Backpropagation- __done__ <br>
 ⬜ Training loop - __done__ <br>
 ⬜ Updating weights/biases during training - __done__ <br>
-⬜ Gradient calculations — almost correct
-⬜ Batch averaging — still needs handling
+⬜ Gradient calculations — almost correct<br>
+⬜ Batch averaging — still needs handling<br>
 
 ### Gradient calculation walkthrough
 start:
