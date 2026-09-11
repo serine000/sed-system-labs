@@ -22,6 +22,7 @@
 ⬜ Batch averaging - still needs handling<br>
 
 ### Gradient calculation walkthrough
+```
 start:
 dz = dL/dz2
 
@@ -37,3 +38,4 @@ idx = 1:
 
 idx = 0:
     use dz1 → calculate dW1, db1
+```
