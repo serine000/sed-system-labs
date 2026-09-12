@@ -1,5 +1,4 @@
 # Numpy Operations
-
 - Broadcasting
 - Vectorization
 - Views/Copies
