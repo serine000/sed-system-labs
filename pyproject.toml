@@ -8,4 +8,5 @@ dependencies = [
     "ipykernel>=7.3.0",
     "line-profiler>=5.0.2",
     "numpy>=2.5.2",
+    "torch>=2.14.1",
 ]
