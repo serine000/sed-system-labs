@@ -1,5 +1,10 @@
 # GPU Basics Benchmark
 
+- Benchmarking: Measuring how long a system takes to perform a specific task under controlled conditions.
+- Benchmark scope: Exactly which work is included between starting and stopping the timer?
+- Workload is the amount and kind of work we're asking a computer to do.
+- Measurmenet noise: A variation in your results caused by factors other than the operation you're trying to study.
+
 ## Objective
 
 ## Hardware and Software Environment
