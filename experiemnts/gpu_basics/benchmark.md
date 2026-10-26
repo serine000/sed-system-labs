@@ -1,3 +1,17 @@
+# GPU Basics Benchmark
+
+## Objective
+
+## Hardware and Software Environment
+
+## Benchmark Methodology
+- Operations
+- Shapes
+- Dtype
+- Warmup
+- Synchronization
+- Timing and repetitions
+
 ## Defining the experiment
 
 The following describe the benchmark experimentation paramters used:
@@ -10,4 +24,12 @@ The following describe the benchmark experimentation paramters used:
 - Warmup: Decide how many untimed iterations
 - Measurments: Decide how many timed operations
 - Statistic: Median execution time
-- Hardware: CPU, GPU, RAM, OS, software versions
+- Hardware: CPU, GPU, RAM, OS, software versionss
+
+## Results
+- Elementwise Addition
+- Matrix Multiplication
+
+## Observations
+
+## Limitations
