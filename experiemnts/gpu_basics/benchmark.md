@@ -12,6 +12,7 @@
 ## Objective
 
 ## Hardware and Software Environment
+I'm using my own personal laptop, a MacbookPro with an M4 Max chip and 36Gb of RAM.
 
 ## Benchmark Methodology
 - Operations
@@ -40,5 +41,20 @@ The following describe the benchmark experimentation paramters used:
 - Matrix Multiplication
 
 ## Observations
+
+### Element-wise addition
+#### Python Vs Numpy
+-> On 100 elements:
+Median Python time: 3.56 µs
+Median NumPy time: 0.44 µs
+
+
+-> On 10_000 elements:
+- Median Python time: 348.23 µs
+- Median NumPy time: 2.08 µs
+
+-> On 1_000_000:
+- Median Python time: 35636.62 µs
+- Median NumPy time: 378.17 µs
 
 ## Limitations

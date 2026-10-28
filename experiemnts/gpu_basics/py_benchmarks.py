@@ -22,6 +22,7 @@ def basic_numpy(A, B):
 if __name__ == "__main__":
 
     for N in SIZES:
+        print(f"\nBenchmarking N = {N:,}")
 
         A = [float(i) for i in range(1, N + 1)]
         B = [float(i) for i in range(1, N + 1)]
