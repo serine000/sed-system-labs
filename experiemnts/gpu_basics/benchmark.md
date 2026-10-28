@@ -5,6 +5,9 @@
 - Workload is the amount and kind of work we're asking a computer to do.
 - Measurmenet noise: A variation in your results caused by factors other than the operation you're trying to study.
 - Warmup means executing the operation a few times without recording those executions as benchmark results. It helps us measure performance after initial setup effects have settled.
+- Dtype: In numerical computing, the dtype tells us how values are represented in memory.
+- We benchmark multiple input sizes because different implementations may perform better or worse depending on how much work they need to do. (For example, NumPy has some overhead when starting an operation, but its optimized array operations can become increasingly advantageous as the workload grows.)
+- Scaling describes how an implementation's performance changes as the workload increases.
 
 ## Objective
 
