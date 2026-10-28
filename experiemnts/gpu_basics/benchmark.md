@@ -4,6 +4,7 @@
 - Benchmark scope: Exactly which work is included between starting and stopping the timer?
 - Workload is the amount and kind of work we're asking a computer to do.
 - Measurmenet noise: A variation in your results caused by factors other than the operation you're trying to study.
+- Warmup means executing the operation a few times without recording those executions as benchmark results. It helps us measure performance after initial setup effects have settled.
 
 ## Objective
 
