@@ -8,6 +8,7 @@
 - Dtype: In numerical computing, the dtype tells us how values are represented in memory.
 - We benchmark multiple input sizes because different implementations may perform better or worse depending on how much work they need to do. (For example, NumPy has some overhead when starting an operation, but its optimized array operations can become increasingly advantageous as the workload grows.)
 - Scaling describes how an implementation's performance changes as the workload increases.
+- Speedup is what we use to express how much faster one implementation is than another. (Speedup = baseline time / Alternative time) Baseline == Our python, Alternative == Numpy/Torch.
 
 ## Objective
 
@@ -45,16 +46,22 @@ The following describe the benchmark experimentation paramters used:
 ### Element-wise addition
 #### Python Vs Numpy
 -> On 100 elements:
-Median Python time: 3.56 µs
-Median NumPy time: 0.44 µs
-
+- Median Python time: 3.56 µs
+- Median NumPy time: 0.44 µs
+- Speedup = 8.1×
 
 -> On 10_000 elements:
 - Median Python time: 348.23 µs
 - Median NumPy time: 2.08 µs
+- Speedup = 167.4×
 
 -> On 1_000_000:
 - Median Python time: 35636.62 µs
 - Median NumPy time: 378.17 µs
+- Speedup = 94.2×
+
+Observation: NumPy's speedup decreased from about 167× to 94× between 10,000 and 1,000,000 elements.<br>
+Hypothesis: Memory-system effects or other overheads may contribute to the change.<br>
+Evidence needed: More measurements, additional sizes, and potentially memory-bandwidth analysis.<br>
 
 ## Limitations
