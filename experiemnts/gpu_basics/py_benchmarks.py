@@ -3,6 +3,9 @@ import time
 
 import numpy as np
 
+WARMUP = 5
+REPERITION = 10
+
 
 def basic_python(A, B):
     res = [0] * len(A)
@@ -28,15 +31,21 @@ if __name__ == "__main__":
     python_times = []
     numpy_times = []
 
+    # Verify correctness
+    result_python = basic_python(A, B)
+    result_numpy = basic_numpy(A_np, B_np)
+
+    assert np.array_equal(result_python, result_numpy), "Results don't match!"
+
     # Warmup
-    for rep in range(5):
+    for rep in range(WARMUP):
         result_python = basic_python(A, B)
         result_numpy = basic_numpy(A_np, B_np)
 
     print("Warmup complete.")
 
     # Repeated measurements
-    for rep in range(10):
+    for rep in range(REPERITION):
         start = time.perf_counter()
         result_python = basic_python(A, B)
         elapsed_python = time.perf_counter() - start
@@ -49,11 +58,8 @@ if __name__ == "__main__":
         numpy_times.append(elapsed_numpy)
         print(f"At lap {rep} measured time was: {elapsed_numpy:.8f}")
 
-        # Correctmess checking
-        print(np.array_equal(result_python, result_numpy))
-
     # Median timing
     median_python_time = statistics.median(python_times)
     median_numpy_time = statistics.median(numpy_times)
-    print(f"Median execution time for Python arrays {median_python_time}")
-    print(f"Median execution time for Nupmy arrays: {median_numpy_time}")
+    print(f"Median Python time: {median_python_time * 1_000_000:.2f} µs")
+    print(f"Median NumPy time: {median_numpy_time * 1_000_000:.2f} µs")
