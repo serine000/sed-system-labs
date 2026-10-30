@@ -2,20 +2,25 @@ import statistics
 import time
 
 import numpy as np
+import torch
 
 WARMUP = 5
 REPERITIONS = 10
 SIZES = [100, 10_000, 1_000_000]
 
 
-def basic_python(A, B):
+def basic_python_addition(A, B):
     res = [0] * len(A)
     for i, (a, b) in enumerate(zip(A, B)):
         res[i] = a + b
     return res
 
 
-def basic_numpy(A, B):
+def basic_numpy_addition(A, B):
+    return A + B
+
+
+def basic_tensor_addition(A, B):
     return A + B
 
 
@@ -30,38 +35,59 @@ if __name__ == "__main__":
         A_np = np.array(A, dtype=np.float32)
         B_np = np.array(B, dtype=np.float32)
 
+        A_t = torch.tensor(A, dtype=torch.float32)
+        B_t = torch.tensor(B, dtype=torch.float32)
+
+        print(A_t.device)
+        print(A_t.dtype)
+        print(A_t.shape)
+
         python_times = []
         numpy_times = []
+        torch_times = []
 
         # Verify correctness
-        result_python = basic_python(A, B)
-        result_numpy = basic_numpy(A_np, B_np)
+        result_python = basic_python_addition(A, B)
+        result_numpy = basic_numpy_addition(A_np, B_np)
+        results_torch = basic_tensor_addition(A_t, B_t)
 
         assert np.array_equal(result_python, result_numpy), "Results don't match!"
+        assert np.array_equal(
+            results_torch.numpy(), result_numpy
+        ), "Results don't match!"
 
         # Warmup
         for rep in range(WARMUP):
-            result_python = basic_python(A, B)
-            result_numpy = basic_numpy(A_np, B_np)
+            result_python = basic_python_addition(A, B)
+            result_numpy = basic_numpy_addition(A_np, B_np)
+            result_torch = basic_tensor_addition(A_t, B_t)
 
         print("Warmup complete.")
 
         # Repeated measurements
         for rep in range(REPERITIONS):
             start = time.perf_counter()
-            result_python = basic_python(A, B)
+            result_python = basic_python_addition(A, B)
             elapsed_python = time.perf_counter() - start
             python_times.append(elapsed_python)
             print(f"At lap {rep} measured time was: {elapsed_python:.8f}")
 
             start = time.perf_counter()
-            result_numpy = basic_numpy(A_np, B_np)
+            result_numpy = basic_numpy_addition(A_np, B_np)
             elapsed_numpy = time.perf_counter() - start
             numpy_times.append(elapsed_numpy)
             print(f"At lap {rep} measured time was: {elapsed_numpy:.8f}")
 
+            start = time.perf_counter()
+            result_torch = basic_tensor_addition(A_t, B_t)
+            elapsed_torch = time.perf_counter() - start
+            torch_times.append(elapsed_torch)
+            print(f"At lap {rep} measured time was: {elapsed_torch:.8f}")
+
         # Median timing
         median_python_time = statistics.median(python_times)
         median_numpy_time = statistics.median(numpy_times)
+        median_torch_time = statistics.median(torch_times)
         print(f"Median Python time: {median_python_time * 1_000_000:.2f} µs")
         print(f"Median NumPy time: {median_numpy_time * 1_000_000:.2f} µs")
+        print(f"Median Torch time: {median_torch_time * 1_000_000:.2f} µs")
