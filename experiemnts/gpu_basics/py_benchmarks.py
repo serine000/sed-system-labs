@@ -4,8 +4,8 @@ import time
 import numpy as np
 import torch
 
-WARMUP = 5
-REPERITIONS = 10
+WARMUP = 10
+REPERITIONS = 30
 SIZES = [100, 10_000, 1_000_000]
 
 
@@ -38,9 +38,11 @@ if __name__ == "__main__":
         A_t = torch.tensor(A, dtype=torch.float32)
         B_t = torch.tensor(B, dtype=torch.float32)
 
+        print("---Initial measuremenets---")
         print(A_t.device)
         print(A_t.dtype)
         print(A_t.shape)
+        print()
 
         python_times = []
         numpy_times = []
@@ -63,6 +65,7 @@ if __name__ == "__main__":
             result_torch = basic_tensor_addition(A_t, B_t)
 
         print("Warmup complete.")
+        print()
 
         # Repeated measurements
         for rep in range(REPERITIONS):
@@ -70,24 +73,40 @@ if __name__ == "__main__":
             result_python = basic_python_addition(A, B)
             elapsed_python = time.perf_counter() - start
             python_times.append(elapsed_python)
-            print(f"At lap {rep} measured time was: {elapsed_python:.8f}")
 
             start = time.perf_counter()
             result_numpy = basic_numpy_addition(A_np, B_np)
             elapsed_numpy = time.perf_counter() - start
             numpy_times.append(elapsed_numpy)
-            print(f"At lap {rep} measured time was: {elapsed_numpy:.8f}")
 
             start = time.perf_counter()
             result_torch = basic_tensor_addition(A_t, B_t)
             elapsed_torch = time.perf_counter() - start
             torch_times.append(elapsed_torch)
-            print(f"At lap {rep} measured time was: {elapsed_torch:.8f}")
 
-        # Median timing
+        # Timings
+        # Python
         median_python_time = statistics.median(python_times)
-        median_numpy_time = statistics.median(numpy_times)
-        median_torch_time = statistics.median(torch_times)
+        min_python_time = min(python_times)
+        max_python_time = max(python_times)
         print(f"Median Python time: {median_python_time * 1_000_000:.2f} µs")
+        print(f"Min Python time: {min_python_time * 1_000_000:.2f} µs")
+        print(f"Max Python time: {max_python_time * 1_000_000:.2f} µs")
+
+        # Numpy
+        median_numpy_time = statistics.median(numpy_times)
+        min_numpy_time = min(numpy_times)
+        max_numpy_time = max(numpy_times)
+        print()
         print(f"Median NumPy time: {median_numpy_time * 1_000_000:.2f} µs")
+        print(f"Min Numpy time: {min_numpy_time * 1_000_000:.2f} µs")
+        print(f"Max Numpy time: {max_numpy_time * 1_000_000:.2f} µs")
+
+        # Torch
+        median_torch_time = statistics.median(torch_times)
+        min_torch_time = min(torch_times)
+        max_torch_time = max(torch_times)
+        print()
         print(f"Median Torch time: {median_torch_time * 1_000_000:.2f} µs")
+        print(f"Min Torch time: {min_torch_time * 1_000_000:.2f} µs")
+        print(f"Max Torch time: {max_torch_time * 1_000_000:.2f} µs")
