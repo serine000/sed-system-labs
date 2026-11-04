@@ -1,3 +1,4 @@
+import random
 import statistics
 import time
 
@@ -7,6 +8,7 @@ import torch
 WARMUP = 10
 REPERITIONS = 30
 SIZES = [100, 10_000, 1_000_000]
+methods = ["python", "numpy", "torch"]
 
 
 def basic_python_addition(A, B):
@@ -22,6 +24,13 @@ def basic_numpy_addition(A, B):
 
 def basic_tensor_addition(A, B):
     return A + B
+
+
+def execute(operation, a, b, lst):
+    start = time.perf_counter()
+    _ = operation(a, b)
+    elapsed = time.perf_counter() - start
+    lst.append(elapsed)
 
 
 if __name__ == "__main__":
@@ -48,6 +57,12 @@ if __name__ == "__main__":
         numpy_times = []
         torch_times = []
 
+        benchmarks = {
+            "python": (basic_python_addition, A, B, python_times),
+            "numpy": (basic_numpy_addition, A_np, B_np, numpy_times),
+            "torch": (basic_tensor_addition, A_t, B_t, torch_times),
+        }
+
         # Verify correctness
         result_python = basic_python_addition(A, B)
         result_numpy = basic_numpy_addition(A_np, B_np)
@@ -69,20 +84,11 @@ if __name__ == "__main__":
 
         # Repeated measurements
         for rep in range(REPERITIONS):
-            start = time.perf_counter()
-            result_python = basic_python_addition(A, B)
-            elapsed_python = time.perf_counter() - start
-            python_times.append(elapsed_python)
+            random.shuffle(methods)
 
-            start = time.perf_counter()
-            result_numpy = basic_numpy_addition(A_np, B_np)
-            elapsed_numpy = time.perf_counter() - start
-            numpy_times.append(elapsed_numpy)
-
-            start = time.perf_counter()
-            result_torch = basic_tensor_addition(A_t, B_t)
-            elapsed_torch = time.perf_counter() - start
-            torch_times.append(elapsed_torch)
+            for method in methods:
+                fct, input_A, input_B, timing_list = benchmarks[method]
+                execute(fct, input_A, input_B, timing_list)
 
         # Timings
         # Python
