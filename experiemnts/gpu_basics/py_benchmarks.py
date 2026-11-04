@@ -26,11 +26,11 @@ def basic_tensor_addition(A, B):
     return A + B
 
 
-def execute(operation, a, b, lst):
+def execute(operation, a, b):
     start = time.perf_counter()
     _ = operation(a, b)
     elapsed = time.perf_counter() - start
-    lst.append(elapsed)
+    return elapsed
 
 
 if __name__ == "__main__":
@@ -88,7 +88,8 @@ if __name__ == "__main__":
 
             for method in methods:
                 fct, input_A, input_B, timing_list = benchmarks[method]
-                execute(fct, input_A, input_B, timing_list)
+                elapsed = execute(fct, input_A, input_B)
+                timing_list.append(elapsed)
 
         # Timings
         # Python

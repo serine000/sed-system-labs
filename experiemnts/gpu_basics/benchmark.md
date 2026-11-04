@@ -64,4 +64,6 @@ Observation: NumPy's speedup decreased from about 167× to 94× between 10,000 a
 Hypothesis: Memory-system effects or other overheads may contribute to the change.<br>
 Evidence needed: More measurements, additional sizes, and potentially memory-bandwidth analysis.<br>
 
+On this M4 Mac, for the tested one-million-element float32 addition workload, PyTorch CPU had a lower median execution time than NumPy in all three randomized-order benchmark runs.
+
 ## Limitations
