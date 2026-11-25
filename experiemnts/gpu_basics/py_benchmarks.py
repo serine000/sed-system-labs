@@ -8,7 +8,7 @@ import torch
 WARMUP = 10
 REPERITIONS = 30
 SIZES = [100, 10_000, 1_000_000]
-methods = ["python", "numpy", "torch"]
+methods = ["python", "numpy", "torch", "torch_mps"]
 
 
 def basic_python_addition(A, B):
@@ -26,11 +26,19 @@ def basic_tensor_addition(A, B):
     return A + B
 
 
-def execute(operation, a, b):
-    start = time.perf_counter()
-    _ = operation(a, b)
-    elapsed = time.perf_counter() - start
-    return elapsed
+def execute(operation, a, b, device):
+    if device == "mps":
+        torch.mps.synchronize()
+        start = time.perf_counter()
+        _ = operation(a, b)
+        torch.mps.synchronize()
+        elapsed = time.perf_counter() - start
+        return elapsed
+    else:
+        start = time.perf_counter()
+        _ = operation(a, b)
+        elapsed = time.perf_counter() - start
+        return elapsed
 
 
 if __name__ == "__main__":
@@ -47,6 +55,9 @@ if __name__ == "__main__":
         A_t = torch.tensor(A, dtype=torch.float32)
         B_t = torch.tensor(B, dtype=torch.float32)
 
+        A_mps = A_t.to("mps")
+        B_mps = B_t.to("mps")
+
         print("---Initial measuremenets---")
         print(A_t.device)
         print(A_t.dtype)
@@ -56,21 +67,27 @@ if __name__ == "__main__":
         python_times = []
         numpy_times = []
         torch_times = []
+        torch_mps_times = []
 
         benchmarks = {
-            "python": (basic_python_addition, A, B, python_times),
-            "numpy": (basic_numpy_addition, A_np, B_np, numpy_times),
-            "torch": (basic_tensor_addition, A_t, B_t, torch_times),
+            "python": (basic_python_addition, A, B, python_times, ""),
+            "numpy": (basic_numpy_addition, A_np, B_np, numpy_times, ""),
+            "torch": (basic_tensor_addition, A_t, B_t, torch_times, ""),
+            "torch_mps": (basic_tensor_addition, A_mps, B_mps, torch_mps_times, "mps"),
         }
 
         # Verify correctness
         result_python = basic_python_addition(A, B)
         result_numpy = basic_numpy_addition(A_np, B_np)
         results_torch = basic_tensor_addition(A_t, B_t)
+        results_torch_mps = basic_tensor_addition(A_mps, B_mps)
 
         assert np.array_equal(result_python, result_numpy), "Results don't match!"
         assert np.array_equal(
             results_torch.numpy(), result_numpy
+        ), "Results don't match!"
+        assert np.array_equal(
+            results_torch_mps.cpu().numpy(), result_numpy
         ), "Results don't match!"
 
         # Warmup
@@ -78,6 +95,7 @@ if __name__ == "__main__":
             result_python = basic_python_addition(A, B)
             result_numpy = basic_numpy_addition(A_np, B_np)
             result_torch = basic_tensor_addition(A_t, B_t)
+            result_torch_mps = basic_tensor_addition(A_mps, B_mps)
 
         print("Warmup complete.")
         print()
@@ -87,8 +105,8 @@ if __name__ == "__main__":
             random.shuffle(methods)
 
             for method in methods:
-                fct, input_A, input_B, timing_list = benchmarks[method]
-                elapsed = execute(fct, input_A, input_B)
+                fct, input_A, input_B, timing_list, device = benchmarks[method]
+                elapsed = execute(fct, input_A, input_B, device)
                 timing_list.append(elapsed)
 
         # Timings
@@ -118,7 +136,11 @@ if __name__ == "__main__":
         print(f"Min Torch time: {min_torch_time * 1_000_000:.2f} µs")
         print(f"Max Torch time: {max_torch_time * 1_000_000:.2f} µs")
 
-    print("MPS available:", torch.backends.mps.is_available())
-    print("MPS built:", torch.backends.mps.is_built())
-    A_mps = torch.tensor([1.0, 2.0, 3.0], device="mps")
-    print(A_mps.device)
+        # Torch MPS
+        median_torch_time_mps = statistics.median(torch_mps_times)
+        min_torch_time_mps = min(torch_mps_times)
+        max_torch_time_mps = max(torch_mps_times)
+        print()
+        print(f"Median Torch time: {median_torch_time_mps * 1_000_000:.2f} µs")
+        print(f"Min Torch time: {min_torch_time_mps * 1_000_000:.2f} µs")
+        print(f"Max Torch time: {max_torch_time_mps * 1_000_000:.2f} µs")

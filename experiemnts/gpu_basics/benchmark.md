@@ -81,4 +81,12 @@ The GPU might still be calculating after the stopwatch has stopped.
 ## Synchronization
 Pytorch provides this as a method which tells the CPU to wait until the queued MPS operations have completed before it stops the stopwatch.
 
-Synchronization happens inside the timed interval, after the GPU operation
+Synchronization happens inside the timed interval, before timer start and after the GPU operation.
+If you start your stopwatch before that operation finishes, your measurement might include time belonging to the previous operation.
+
+We want each measurement to begin with a clean GPU queue.
+
+## Data mouvement
+Moving data between CPU and GPU can distort benchmark results.
+
+Also important note: printing a tensor can itself require its values to become available to the CPU.
