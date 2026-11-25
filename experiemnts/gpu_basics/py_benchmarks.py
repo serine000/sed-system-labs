@@ -117,3 +117,8 @@ if __name__ == "__main__":
         print(f"Median Torch time: {median_torch_time * 1_000_000:.2f} µs")
         print(f"Min Torch time: {min_torch_time * 1_000_000:.2f} µs")
         print(f"Max Torch time: {max_torch_time * 1_000_000:.2f} µs")
+
+    print("MPS available:", torch.backends.mps.is_available())
+    print("MPS built:", torch.backends.mps.is_built())
+    A_mps = torch.tensor([1.0, 2.0, 3.0], device="mps")
+    print(A_mps.device)

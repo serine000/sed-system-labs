@@ -66,4 +66,19 @@ Evidence needed: More measurements, additional sizes, and potentially memory-ban
 
 On this M4 Mac, for the tested one-million-element float32 addition workload, PyTorch CPU had a lower median execution time than NumPy in all three randomized-order benchmark runs.
 
-## Limitations
+## GPU executions
+GPU runs operations in an async manner, so when the CPU assigns it to a task it needs to finish it can do and do other stuff while the GPU is working.
+This breaks our stopwatch:
+```python
+start = time.perf_counter()
+
+result = operation(A, B)
+
+elapsed = time.perf_counter() - start
+```
+The GPU might still be calculating after the stopwatch has stopped.
+
+## Synchronization
+Pytorch provides this as a method which tells the CPU to wait until the queued MPS operations have completed before it stops the stopwatch.
+
+Synchronization happens inside the timed interval, after the GPU operation
