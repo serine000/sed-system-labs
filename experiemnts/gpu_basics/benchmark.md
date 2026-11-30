@@ -84,6 +84,8 @@ Pytorch provides this as a method which tells the CPU to wait until the queued M
 Synchronization happens inside the timed interval, before timer start and after the GPU operation.
 If you start your stopwatch before that operation finishes, your measurement might include time belonging to the previous operation.
 
+Synchronization makes sure any previously queued GPU work has finished. That way, it doesn't contaminate the measurement of our current operation. The first synchronization doesn't guarantee that the current operation has started. It clears earlier work from the queue.
+
 We want each measurement to begin with a clean GPU queue.
 
 ## Data mouvement
