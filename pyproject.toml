@@ -10,8 +10,3 @@ dependencies = [
     "numpy>=2.5.2",
     "torch>=2.14.1",
 ]
-
-[tool.uv.workspace]
-members = [
-    "projects/model-api",
-]
