@@ -4,10 +4,11 @@ import time
 import uuid
 
 from config import Config
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import APIRouter, File, HTTPException, UploadFile
 from fastapi.responses import JSONResponse
 from model_loader import ModelLoader
 from PIL import Image
+from api.schemas import PredictionResponse
 
 
 logging.basicConfig(
@@ -16,9 +17,11 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+
 # Initialize config and model
 config = Config()
 model_loader = None
+
 
 class ModelAPI:
     """Main API application class"""
@@ -32,5 +35,11 @@ class ModelAPI:
     def health(self, request) -> Response:
             """Handle /health endpoint"""
 
-    def info(self, request) -> Response:
-            """Handle /info endpoint"""
+def create_router(api: ModelAPI) -> APIRouter:
+    router = APIRouter()
+    router.add_api_route("/predict", api.predict, methods=["POST"], response_model=PredictionResponse)
+    router.add_api_route("/health", api.health, methods=["GET"], response_model=PredictionResponse)
+
+    return router
+    
+      

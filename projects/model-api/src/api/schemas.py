@@ -1,9 +1,13 @@
 from pydantic import BaseModel
 
+# Initializing request models
+class PredictionRequest(BaseModel):
+      '''Prediction requested model.'''
+      image: str
 
-# Initialize response models
+# Initializing response models
 class PredictionResponse(BaseModel):
-      '''Prediction response mode.'''
+      '''Prediction response model.'''
       class_name: str
       confidence: str
       rank: int
