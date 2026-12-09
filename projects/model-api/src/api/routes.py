@@ -6,7 +6,6 @@ import uuid
 from config import Config
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
 from model_loader import ModelLoader
 from PIL import Image
 
@@ -20,26 +19,6 @@ logger = logging.getLogger(__name__)
 # Initialize config and model
 config = Config()
 model_loader = None
-
-# Initialize response models
-class PredictionResponse(BaseModel):
-      '''Prediction response mode.'''
-      class_name: str
-      confidence: str
-      rank: int
-
-class PredictionsResponse(BaseModel):
-      '''Full predictions response.'''
-      success: bool
-      predictions: list[PredictionResponse]
-      latency_ms: float
-      correlation_id: str
-      timestamp: str
-
-class ErrorResponse(BaseModel):
-      '''Error response model.'''
-      success: bool
-      error: dict
 
 class ModelAPI:
     """Main API application class"""
