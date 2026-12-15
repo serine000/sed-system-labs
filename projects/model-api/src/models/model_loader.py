@@ -33,10 +33,10 @@ class ModelLoader:
             raise HTTPException(status_code=415, detail="File ust be an image")
         
         try:
-            image = Image.open(io.BytesIO(HTTPException.file.read())).convert("RGB")
+            image = Image.open(io.BytesIO(image.file.read())).convert("RGB").unsqueeze(0)
         except UnidentifierImageError:
             raise HTTPException(status_code=400, detail="Could not decode image")
-        return predict_image(image)
+        return predict_image(image, self.model)
 
     def get_model_info(self) -> InfoResponse:
         """Return model metadata"""
