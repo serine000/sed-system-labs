@@ -12,6 +12,12 @@ class PredictionResponse(BaseModel):
       confidence: str
       rank: int
 
+class InfoResponse(BaseModel):
+      model_name: str
+
+class HealthResponse(BaseModel):
+      model_name: str
+
 class PredictionsResponse(BaseModel):
       '''Full predictions response.'''
       success: bool

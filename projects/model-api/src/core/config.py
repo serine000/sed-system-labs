@@ -10,3 +10,7 @@ class Config:
     LOG_LEVEL: str
     LOG_FORMAT: str
 
+    # API settings
+    API_VERSION: str
+    API_PORT: int
+    API_SSH_PORT: int
