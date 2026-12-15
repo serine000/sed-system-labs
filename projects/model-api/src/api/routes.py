@@ -3,45 +3,44 @@ import logging
 import time
 import uuid
 
-from api.schemas import HealthResponse, InfoResponse, PredictionResponse
-from config import Config
+from core.config import Config
 from fastapi import APIRouter, File, HTTPException, UploadFile
 from fastapi.responses import JSONResponse
-from model_loader import ModelLoader
+from models.model_loader import ModelLoader
 from PIL import Image
 
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(levelname)s - %(message)s'
-)
+from api.schemas import HealthResponse, InfoResponse, PredictionResponse, PredictionRequest
+
 logger = logging.getLogger(__name__)
 
-
 # Initialize config and model
-config = Config()
 model_loader = None
-
 
 class ModelAPI:
     """Main API application class"""
 
     def __init__(self, model_loader: ModelLoader, config: Config):
         """Initialize API with dependencies"""
+        self.model_loader = model_loader
+        self.config = config
 
-    def predict(self, request) -> PredictionResponse:
+    def predict(self, request: PredictionRequest) -> PredictionResponse:
         """Handle /predict endpoint."""
+        self.model_loader.predict(request.image)
 
-    def health(self, request) -> HealthResponse:
+    def health(self) -> HealthResponse:
         """Handle /health endpoint."""
+        return HealthResponse(status="ok")
 
-    def info(self, request) -> InfoResponse:
+    def info(self) -> InfoResponse:
         """Return endpoint info."""
+        return self.model_loader.get_model_info()
 
 def create_router(api: ModelAPI) -> APIRouter:
     router = APIRouter()
     router.add_api_route("/predict", api.predict, methods=["POST"], response_model=PredictionResponse)
     router.add_api_route("/health", api.health, methods=["GET"], response_model=HealthResponse)
-    router.add_api_route("/info", api.info, methods=["GET"], response=InfoResponse)
+    router.add_api_route("/info", api.info, methods=["GET"], response_model=InfoResponse)
 
     return router
     
