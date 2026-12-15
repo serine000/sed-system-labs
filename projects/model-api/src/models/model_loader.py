@@ -1,6 +1,9 @@
+import io
 import PIL
 import torch
 from torchvision import models, get_model
+from PIL import Image, UnidentifierImageError
+from fastapi import HTTPException
 
 from api.schemas import InfoResponse
 from core.config import Config
@@ -23,9 +26,16 @@ class ModelLoader:
         """Preprocess image for inference"""
         preprocess_image(image)
 
-    def predict(self, image: PIL.Image, top_k: int = 5) -> List[Prediction]:
+    def predict(self, image: PIL.Image) -> List[Prediction]:
         """Generate predictions for image"""
-        return predict_image(image, top_k)
+        if not HTTPException.content_type or not HTTPException.content_type.startswith("image/"):
+            raise HTTPException(status_code=415, detail="File ust be an image")
+        
+        try:
+            image = Image.open(io.BytesIO(HTTPException.file.read())).convert("RGB")
+        except UnidentifierImageError:
+            raise HTTPException(status_code=400, detail="Could not decode image")
+        return predict_image(image)
 
     def get_model_info(self) -> InfoResponse:
         """Return model metadata"""

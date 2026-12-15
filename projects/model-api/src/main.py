@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 import logging
 
-from api.routes import ModelAPI, create_router
+from api.routes import ModelAPI, router
 from core.config import get_config
 from fastapi import FastAPI
 from models.model_loader import ModelLoader
@@ -16,8 +16,8 @@ config = get_config()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     model_loader = ModelLoader(config)
-    api = ModelAPI(model_loader, config)
-    app.include_router(router = create_router(api))
+    app.state.model_api = ModelAPI(model_loader, config)
+    app.include_router(router = router)
     yield
 
 
