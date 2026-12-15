@@ -1,13 +1,14 @@
 import io
+
 import PIL
 import torch
-from torchvision import models, get_model
-from PIL import Image, UnidentifierImageError
-from fastapi import HTTPException
-
 from api.schemas import InfoResponse
 from core.config import Config
-from services.prediction_services import preprocess_image, predict_image
+from fastapi import HTTPException
+from PIL import Image, UnidentifierImageError
+from services.prediction_services import predict_image, preprocess_image
+from torchvision import get_model, models
+
 
 class ModelLoader:
     """Manages ML model lifecycle"""
