@@ -11,11 +11,13 @@ class Config(BaseSettings):
     )
 
     # Model settings
+    MODEL_NAME: str
     MODEL_SIZE: int
     MODEL_PATH: str
     DEVICE: str
 
     # Logging
+    DEBUG: str
     LOG_LEVEL: str
     LOG_FORMAT: str
 

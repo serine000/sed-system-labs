@@ -8,8 +8,15 @@ services:
     ports:
       - "5000:5000"
       - "22:22"
+    # The environment: entry overrides the .env value, since explicit environment takes precedence over env_file. 
+    # You then keep a host-friendly value in .env for local development and use the container path in compose.
     env_file:
       - .env
+    environment:
+      MODEL_PATH: /app/cache/torch/hub
+      TORCH_PATH: /app/cache/torch
+    volumes:
+      - torch_cache:/app/cache/torch     # host_path:container_path:mode
     restart: unless-stopped
     stop_grace_period: 30s
     init: true
@@ -30,3 +37,6 @@ services:
 networks:
   my_network:
     driver: bridge
+
+volumes:
+  torch_cache:

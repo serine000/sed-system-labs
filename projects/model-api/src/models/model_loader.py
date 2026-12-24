@@ -15,8 +15,9 @@ class ModelLoader:
 
     def __init__(self, config: Config, model_name: str, device: str = "cpu"):
         """Initialize with model configuration"""
-        self.model = get_model(model_name, weights="DEFAULT")
         self.config = config
+        torch.hub.set_dir(self.config.MODEL_PATH)
+        self.model = get_model(model_name, weights="DEFAULT")
         self.model.eval()
 
     def load_model(self) -> None:

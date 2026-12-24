@@ -23,6 +23,8 @@ RUN addgroup --gid 1001 --system nonroot && \
     adduser --no-create0home --shell /bin/false \
     --disabled-password --uid 1001 --system --group nonroot
 
+RUN mkdir -p /app/cache/torch && chown -R 1001:1001 /app/cache
+
 USER nonroot:nonroot
 ENV VIRTUAL_ENV=/app/.venv PATH="/app/.venv/bin:$PATH"
 COPY --from=build --chown=nonroot:nonroot /app ./
