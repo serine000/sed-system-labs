@@ -10,7 +10,7 @@ from services.prediction_services import predict_image, preprocess_image
 from torchvision import get_model, models
 
 
-class ModelLoader:
+class ModelHandler:
     """Manages ML model lifecycle"""
 
     def __init__(self, config: Config, model_name: str, device: str = "cpu"):
@@ -23,10 +23,6 @@ class ModelLoader:
     def load_model(self) -> None:
         """Load model weights and initialize"""
         return self.model
-
-    def preprocess(self, image: PIL.Image) -> torch.Tensor:
-        """Preprocess image for inference"""
-        preprocess_image(image)
 
     def predict(self, image: PIL.Image) -> List[Prediction]:
         """Generate predictions for image"""

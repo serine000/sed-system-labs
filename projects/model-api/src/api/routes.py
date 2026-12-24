@@ -6,7 +6,7 @@ import uuid
 from core.config import Config
 from fastapi import APIRouter, File, HTTPException, UploadFile, Depends, Request
 from fastapi.responses import JSONRespons
-from models.model_loader import ModelLoader
+from models.model_handler import ModelHandler
 from PIL import Image
 
 from api.schemas import HealthResponse, InfoResponse, PredictionResponse, PredictionRequest
@@ -19,9 +19,9 @@ model_loader = None
 class ModelAPI:
     """Main API application class"""
 
-    def __init__(self, model_loader: ModelLoader, config: Config):
+    def __init__(self, model_handler: ModelHandler, config: Config):
         """Initialize API with dependencies"""
-        self.model_loader = model_loader
+        self.model_handler = model_handler
         self.config = config
 
     def predict(self, request: PredictionRequest) -> PredictionResponse:

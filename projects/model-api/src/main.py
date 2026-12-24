@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from api.routes import ModelAPI, router
 from core.config import get_config
 from fastapi import FastAPI
-from models.model_loader import ModelLoader
+from models.model_handler import ModelHandler
 
 logging.basicConfig(
     level=logging.INFO,
@@ -17,8 +17,8 @@ config = get_config()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Loading model on %s...", config.DEVICE)
-    model_loader = ModelLoader(config)
-    app.state.model_api = ModelAPI(model_loader, config)
+    model_handler = ModelHandler(config)
+    app.state.model_api = ModelAPI(model_handler, config)
     logger.info("Model ready")
     yield
     logger.info("Shutting down")
